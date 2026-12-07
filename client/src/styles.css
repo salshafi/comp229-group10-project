@@ -40,3 +40,252 @@
   object-fit: contain;
   object-position: left center;
 }
+
+/* =========================================
+   PART 2 - PROFILE AND USER MANAGEMENT
+========================================= */
+
+.profile-row.active {
+  background: #26334c;
+  border-radius: 9px;
+}
+
+.profile-row.signout-row {
+  border: 0;
+  border-top: 1px solid #344159;
+  border-radius: 0;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.profile-row.signout-row:hover {
+  background: #26334c;
+}
+
+.signout-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #f1a29b;
+}
+
+.management-page {
+  width: 100%;
+}
+
+.management-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.profile-card {
+  max-width: 760px;
+}
+
+.profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 23px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-heading h2 {
+  font: 700 18px Manrope, sans-serif;
+  margin: 0 0 5px;
+  color: var(--ink);
+}
+
+.profile-large-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e7e2ff;
+  color: #5b4cb5;
+  font: 800 23px Manrope, sans-serif;
+}
+
+.profile-form {
+  display: grid;
+  gap: 19px;
+  max-width: 520px;
+}
+
+.profile-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #59657b;
+}
+
+.profile-form input {
+  width: 100%;
+  border: 1px solid #e5e9f0;
+  border-radius: 8px;
+  padding: 12px;
+  outline: 0;
+  font-size: 12px;
+  color: #344158;
+  background: #fff;
+}
+
+.profile-form input:focus {
+  border-color: #a99ff0;
+  box-shadow: 0 0 0 3px #f0edff;
+}
+
+.profile-form input:disabled {
+  background: #f5f6f9;
+  color: #8993a5;
+  cursor: not-allowed;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.alert.success {
+  background: #eaf8ef;
+  color: #32845a;
+  border: 1px solid #ccebd7;
+}
+
+.user-summary {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.user-summary-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #f0edff;
+  color: var(--purple);
+}
+
+.user-summary div:last-child {
+  display: grid;
+  gap: 4px;
+}
+
+.user-summary strong {
+  font: 800 21px Manrope, sans-serif;
+  color: var(--ink);
+}
+
+.user-summary span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.management-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 11px;
+}
+
+.management-table th {
+  color: #8791a4;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  background: #f8f9fc;
+  padding: 13px;
+  white-space: nowrap;
+}
+
+.management-table td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #edf0f5;
+  color: #59657b;
+  white-space: nowrap;
+}
+
+.management-table td strong {
+  color: #293650;
+}
+
+.you-label {
+  display: inline-block;
+  margin-left: 7px;
+  color: #7565cf;
+  font-size: 9px;
+}
+
+.role-label {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f0edff;
+  color: #7565cf;
+  font-size: 9px;
+  text-transform: capitalize;
+  font-weight: 700;
+}
+
+.role-label.admin {
+  background: #e8f7ef;
+  color: #40966e;
+}
+
+.management-table .btn {
+  height: 32px;
+  font-size: 10px;
+}
+
+@media (max-width: 760px) {
+  .management-card {
+    padding: 17px;
+  }
+
+  .profile-actions {
+    justify-content: stretch;
+  }
+
+  .profile-actions .btn {
+    width: 100%;
+  }
+
+  .management-table {
+    min-width: 650px;
+  }
+
+  .sidebar-bottom .profile-row .profile-info {
+    display: none;
+  }
+
+  .sidebar-bottom .profile-row {
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  .signout-icon {
+    width: 34px;
+  }
+}
