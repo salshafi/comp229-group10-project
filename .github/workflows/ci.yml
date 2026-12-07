@@ -1,0 +1,124 @@
+
+name: FindIt CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    name: Backend Tests, Frontend Tests and Build
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+
+      # Backend installation
+      - name: Install backend dependencies
+        working-directory: server
+        run: npm ci
+
+      # Start backend and execute API tests
+      - name: Start API and run backend tests
+        working-directory: server
+        env:
+          PORT: 5000
+          MONGODB_URI: mongodb://127.0.0.1:27017/findit_ci
+          JWT_SECRET: findit-ci-only-secret-not-for-production
+          API_URL: http://127.0.0.1:5000/api
+        run: |
+          node src/server.js > /tmp/findit-api.log 2>&1 &
+          SERVER_PID=$!
+
+          cleanup() {
+            kill "$SERVER_PID" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          echo "Waiting for FindIt API..."
+
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:5000/api/health; then
+              echo "API is ready."
+              break
+            fi
+
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+              echo "API process stopped unexpectedly."
+              cat /tmp/findit-api.log
+              exit 1
+            fi
+
+            if [ "$i" -eq 30 ]; then
+              echo "API did not become ready."
+              cat /tmp/findit-api.log
+              exit 1
+            fi
+
+            sleep 2
+          done
+
+          node tests/api-tests.mjs --cleanup
+
+      # Frontend installation
+      - name: Install frontend dependencies
+        working-directory: client
+        run: npm ci
+
+      # Frontend automated tests and coverage
+      - name: Run frontend tests with coverage
+        working-directory: client
+        run: npm run test:coverage
+
+      # Production compilation
+      - name: Build frontend for production
+        working-directory: client
+        run: npm run build
+
+      # Preserve coverage evidence
+      - name: Upload frontend coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: findit-frontend-coverage
+          path: client/coverage/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      # Preserve production build
+      - name: Upload production build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: findit-production-build
+          path: client/dist/
+          retention-days: 14
