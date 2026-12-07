@@ -1,13 +1,17 @@
 
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+
 import {
   Search,
   LayoutDashboard,
   PlusCircle,
   LogOut,
   Bell,
-  CircleHelp
+  CircleHelp,
+  UserRound,
+  Users
 } from 'lucide-react';
+
 import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Layout() {
@@ -16,14 +20,13 @@ export default function Layout() {
 
   function signOut() {
     logout();
-    navigate('/login');
+    navigate('/login', { replace: true });
   }
 
   return (
     <div className="app-shell">
       <aside className="sidebar">
 
-        {/* FindIt Logo */}
         <div className="brand">
           <img
             src="/findit-logo.png"
@@ -40,7 +43,7 @@ export default function Layout() {
             Overview
           </NavLink>
 
-          <NavLink to="/items" end>
+          <NavLink to="/items">
             <Search size={18} />
             Browse items
           </NavLink>
@@ -49,9 +52,22 @@ export default function Layout() {
             <PlusCircle size={18} />
             Report an item
           </NavLink>
+
+          <NavLink to="/profile">
+            <UserRound size={18} />
+            My Profile
+          </NavLink>
+
+          {user?.role === 'admin' && (
+            <NavLink to="/users">
+              <Users size={18} />
+              Users
+            </NavLink>
+          )}
         </nav>
 
         <div className="sidebar-bottom">
+
           <div className="help-card">
             <CircleHelp size={18} />
             <div>
@@ -60,7 +76,7 @@ export default function Layout() {
             </div>
           </div>
 
-          <button className="profile-row" onClick={signOut}>
+          <NavLink to="/profile" className="profile-row">
             <span className="avatar">
               {user?.name?.[0]?.toUpperCase() || 'U'}
             </span>
@@ -74,15 +90,29 @@ export default function Layout() {
               </small>
             </span>
 
-            <LogOut size={17} />
+            <UserRound size={17} />
+          </NavLink>
+
+          <button
+            className="profile-row signout-row"
+            onClick={signOut}
+          >
+            <span className="signout-icon">
+              <LogOut size={17} />
+            </span>
+
+            <span className="profile-info">
+              <strong>Sign Out</strong>
+              <small>End your session</small>
+            </span>
           </button>
+
         </div>
       </aside>
 
       <main className="main-area">
         <header className="topbar">
 
-          {/* Mobile FindIt Logo */}
           <div className="mobile-brand">
             <img
               src="/findit-logo.png"
