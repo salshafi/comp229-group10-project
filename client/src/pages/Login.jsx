@@ -55,7 +55,7 @@ export default function Login() {
 
           <p>
             A thoughtful campus community, bringing lost belongings
-            and their people back together.
+            and their people back together, fast.
           </p>
 
           <div className="art-stat">
